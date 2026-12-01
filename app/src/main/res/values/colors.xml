@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- LIGHT -->
+    <color name="px_bg">#F3EFE4</color>
+    <color name="px_ink">#1D1D2B</color>
+    <color name="px_panel">#FFFFFF</color>
+    <color name="px_dim">#6B6B7B</color>
+    <color name="px_shadow">#1D1D2B</color>
+    <color name="px_accent">#FF5C8A</color>
+    <color name="px_on_accent">#1D1D2B</color>
+    <color name="px_scrim">#F2F3EFE4</color>
+    <!-- gift palette -->
+    <color name="px_box">#FF5C8A</color>
+    <color name="px_box_dark">#C93A66</color>
+    <color name="px_lid">#FF86A8</color>
+    <color name="px_ribbon">#FFC93C</color>
+    <color name="px_c1">#34C6D6</color>
+    <color name="px_c2">#7C5CFF</color>
+    <color name="px_c3">#FFC93C</color>
+</resources>

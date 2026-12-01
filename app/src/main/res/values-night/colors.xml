@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- DARK -->
+    <color name="px_bg">#14141F</color>
+    <color name="px_ink">#F3EFE4</color>
+    <color name="px_panel">#1F1F30</color>
+    <color name="px_dim">#9A9AB0</color>
+    <color name="px_shadow">#000000</color>
+    <color name="px_accent">#FF6F9C</color>
+    <color name="px_on_accent">#14141F</color>
+    <color name="px_scrim">#F214141F</color>
+    <color name="px_box">#FF6F9C</color>
+    <color name="px_box_dark">#C93A66</color>
+    <color name="px_lid">#FF93B2</color>
+    <color name="px_ribbon">#FFD24D</color>
+    <color name="px_c1">#4DD6E6</color>
+    <color name="px_c2">#9C84FF</color>
+    <color name="px_c3">#FFD24D</color>
+</resources>

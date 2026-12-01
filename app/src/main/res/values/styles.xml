@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/px_bg</item>
+        <item name="android:statusBarColor">@color/px_bg</item>
+        <item name="android:navigationBarColor">@color/px_bg</item>
+        <item name="android:colorAccent">@color/px_accent</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <style name="PxBtn" parent="android:Widget.Material.Button">
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:paddingStart">10dp</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="android:paddingTop">10dp</item>
+        <item name="android:paddingBottom">14dp</item>
+    </style>
+
+    <style name="PxBtnPrimary" parent="PxBtn">
+        <item name="android:background">@drawable/btn_primary</item>
+        <item name="android:textColor">@color/px_on_accent</item>
+    </style>
+
+    <style name="PxBtnSecondary" parent="PxBtn">
+        <item name="android:background">@drawable/btn_secondary</item>
+        <item name="android:textColor">@color/px_ink</item>
+    </style>
+
+    <style name="PxBtnSmall" parent="PxBtnSecondary">
+        <item name="android:textSize">10sp</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <item name="android:paddingTop">6dp</item>
+        <item name="android:paddingBottom">10dp</item>
+    </style>
+
+    <style name="PxSeek" parent="android:Widget.Material.SeekBar">
+        <item name="android:progressDrawable">@drawable/px_seek_track</item>
+        <item name="android:thumb">@drawable/px_seek_thumb</item>
+        <item name="android:splitTrack">false</item>
+        <item name="android:minHeight">12dp</item>
+        <item name="android:maxHeight">12dp</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">8dp</item>
+    </style>
+
+    <style name="PxLabel">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">14dp</item>
+        <item name="android:layout_marginBottom">4dp</item>
+        <item name="android:textColor">@color/px_dim</item>
+        <item name="android:textSize">10sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+</resources>

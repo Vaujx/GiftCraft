@@ -1,0 +1,356 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- ================= MAIN ================= -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- top bar -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="GIFT CRAFT"
+                    android:textColor="@color/px_ink"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnWall"
+                    style="@style/PxBtnSmall"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="WALL" />
+
+                <Button
+                    android:id="@+id/btnTheme"
+                    style="@style/PxBtnSmall"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:text="AUTO" />
+
+                <Button
+                    android:id="@+id/btnInfo"
+                    style="@style/PxBtnSmall"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:text="?" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnPick"
+                style="@style/PxBtnPrimary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="+ PICK VIDEO" />
+
+            <!-- preview + crop overlay -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="300dp"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/panel"
+                android:padding="3dp">
+
+                <VideoView
+                    android:id="@+id/video"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+
+                <com.giftcraft.app.CropOverlayView
+                    android:id="@+id/overlay"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+
+                <TextView
+                    android:id="@+id/tvHint"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:gravity="center"
+                    android:text="no video yet\npick one to start"
+                    android:textColor="@color/px_dim"
+                    android:textSize="13sp" />
+            </FrameLayout>
+
+            <TextView
+                style="@style/PxLabel"
+                android:text="CROP" />
+            <LinearLayout
+                android:id="@+id/rowRatio"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal" />
+
+            <TextView
+                style="@style/PxLabel"
+                android:text="TRIM" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <TextView
+                    android:id="@+id/tvStart"
+                    android:layout_width="96dp"
+                    android:layout_height="wrap_content"
+                    android:text="IN  0.0s"
+                    android:textColor="@color/px_ink"
+                    android:textSize="12sp" />
+                <SeekBar
+                    android:id="@+id/sbStart"
+                    style="@style/PxSeek"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1" />
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <TextView
+                    android:id="@+id/tvEnd"
+                    android:layout_width="96dp"
+                    android:layout_height="wrap_content"
+                    android:text="OUT 0.0s"
+                    android:textColor="@color/px_ink"
+                    android:textSize="12sp" />
+                <SeekBar
+                    android:id="@+id/sbEnd"
+                    style="@style/PxSeek"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/PxLabel"
+                android:text="SIZE (WIDTH PX)" />
+            <LinearLayout
+                android:id="@+id/rowSize"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal" />
+
+            <TextView
+                style="@style/PxLabel"
+                android:text="SPEED (FPS)" />
+            <LinearLayout
+                android:id="@+id/rowFps"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal" />
+
+            <TextView
+                style="@style/PxLabel"
+                android:text="OPTIONS" />
+            <LinearLayout
+                android:id="@+id/rowFlags"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal" />
+
+            <TextView
+                style="@style/PxLabel"
+                android:text="SAVE TO" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <TextView
+                    android:id="@+id/tvSave"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:ellipsize="middle"
+                    android:singleLine="true"
+                    android:text="Pictures/GiftCraft"
+                    android:textColor="@color/px_ink"
+                    android:textSize="12sp" />
+                <Button
+                    android:id="@+id/btnSaveChange"
+                    style="@style/PxBtnSmall"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="CHANGE" />
+                <Button
+                    android:id="@+id/btnSaveReset"
+                    style="@style/PxBtnSmall"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:text="DEFAULT" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:orientation="horizontal">
+                <Button
+                    android:id="@+id/btnPreview"
+                    style="@style/PxBtnSecondary"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
+                    android:text="&gt; PREVIEW" />
+                <Button
+                    android:id="@+id/btnCreate"
+                    style="@style/PxBtnPrimary"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:text="CREATE GIF" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center"
+                android:textColor="@color/px_dim"
+                android:textSize="11sp" />
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- ================= LOADING (looping pixel gift) ================= -->
+    <LinearLayout
+        android:id="@+id/loading"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/px_scrim"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="32dp"
+        android:visibility="gone">
+
+        <com.giftcraft.app.PixelGiftView
+            android:id="@+id/loadGift"
+            android:layout_width="180dp"
+            android:layout_height="180dp" />
+
+        <TextView
+            android:id="@+id/loadTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="WRAPPING YOUR GIF"
+            android:textColor="@color/px_ink"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <com.giftcraft.app.PixelBar
+            android:id="@+id/loadBar"
+            android:layout_width="match_parent"
+            android:layout_height="22dp"
+            android:layout_marginTop="16dp" />
+
+        <TextView
+            android:id="@+id/loadSub"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:textColor="@color/px_dim"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/btnCancel"
+            style="@style/PxBtnSmall"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="CANCEL" />
+    </LinearLayout>
+
+    <!-- ================= WELCOME (pixel gift opens) ================= -->
+    <LinearLayout
+        android:id="@+id/welcome"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/px_bg"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="28dp">
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <com.giftcraft.app.PixelGiftView
+            android:id="@+id/welcomeGift"
+            android:layout_width="240dp"
+            android:layout_height="240dp" />
+
+        <TextView
+            android:id="@+id/welcomeTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:minHeight="40dp"
+            android:textColor="@color/px_ink"
+            android:textSize="32sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/welcomeTag"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center"
+            android:minLines="2"
+            android:textColor="@color/px_dim"
+            android:textSize="14sp" />
+
+        <Button
+            android:id="@+id/btnStart"
+            style="@style/PxBtnPrimary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:text="&gt; START" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/welcomeGit"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:padding="8dp"
+            android:text="github.com/vaujx/GiftCraft"
+            android:textColor="@color/px_dim"
+            android:textSize="11sp" />
+    </LinearLayout>
+</FrameLayout>
