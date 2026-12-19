@@ -34,7 +34,7 @@
 
 **Gift Craft** is a tiny, pixel-styled Android app that turns a moment from any video into a GIF.
 Pick a video, crop and trim it right on the preview, choose a size, and craft. Then share it,
-or set it as your **live wallpaper**.
+or save it into a **wallpaper set** (a GIF **or a plain image** for your home screen, and another for your lock screen, in any mix) and set it in one tap.
 
 No ads. No accounts. No internet needed. Everything happens on your phone.
 
@@ -56,7 +56,7 @@ No ads. No accounts. No internet needed. Everything happens on your phone.
   <tr>
     <td align="center"><sub>a pixel gift opens, then <code>&gt; START</code></sub></td>
     <td align="center"><sub>crop on the video, trim, pick size</sub></td>
-    <td align="center"><sub>move, zoom and set it live</sub></td>
+    <td align="center"><sub>home + lock GIFs, move, zoom, set</sub></td>
   </tr>
 </table>
 
@@ -66,12 +66,19 @@ No ads. No accounts. No internet needed. Everything happens on your phone.
 
 | | |
 |---|---|
-| ✂️ **Overlay crop** | Drag and resize a box right on the video. Free, 1:1, 16:9, 9:16 or 4:3. |
+| ✂️ **Overlay crop** | A crop box sits exactly on top of the video, with a live size readout. Free, 1:1, 16:9, 9:16 or 4:3. |
 | ⏱️ **Trim** | Choose the exact in and out point (up to 30 seconds). |
 | ☑️ **Simple options** | Width 240 / 360 / 480 / 640 px, speed 8 / 12 / 16 / 20 fps, loop forever, dither. |
 | 📁 **Your folder** | Save to `Pictures/GiftCraft` or pick any folder you like. |
-| 🖼️ **Wallpaper** | Set any GIF as a **live wallpaper** or a **still** (home, lock or both). |
-| 🎛️ **Wallpaper editor** | Drag, pinch-zoom, fill or fit, background colour, 0.5x / 1x / 2x speed. |
+| 🗂️ **Wallpaper sets** | Save named sets with a **home** picture and a **lock** picture. Search them, preview both, edit, delete. |
+| 🖼️ **GIFs or images** | Each screen can be a GIF or a normal image (JPG, PNG, WebP). Mix them: GIF home + image lock, or the other way round. |
+| ↔️ **Scrolling wallpaper** | Make a GIF or image 1.5x, 2x or 3x wider than the screen. Swipe between home pages and the wallpaper slides to show the next part. |
+| 👀 **Phone preview** | See your wallpaper on a fake phone screen: app icons, dock, clock widget and page dots. Swipe to see the next page slide in, or flip to the lock screen. |
+| 🔁 **One-tap apply** | Tap a set on the home screen strip (or **APPLY** in the library) and it switches instantly, with a pixel gift celebration. |
+| ⭐ **My wallpapers strip** | Your sets sit right on the home screen. Tap to apply, hold to preview. |
+| 🔗 **App shortcuts** | Long-press the app icon for **My wallpapers** or **New wallpaper**. |
+| ⚡ **Set in one tap** | Plain images are set directly. GIFs and scrolling pictures use the live wallpaper. Lock gets a still frame, or a live GIF on Android 14+. |
+| 🎛️ **Wallpaper editor** | Compare home and lock side by side. Drag, pinch-zoom, fill or fit, background colour, 0.5x / 1x / 2x speed. |
 | 🌗 **Light + dark** | Pixel theme that follows your phone, or force it with the `AUTO / LIGHT / DARK` button. |
 | 🎁 **Pixel gift** | Opens when you launch the app and loops while your GIF is being crafted. |
 
@@ -96,7 +103,39 @@ Needs **Android 10 or newer**.
 4. Tick a **size** and **speed**, then **`CREATE GIF`**.
 5. Watch the gift open, then **SHARE** it or tap **WALLPAPER**.
 
+### Wallpaper sets
+
+**Fastest way:** craft a GIF, tap **WALLPAPER** on the result, look at it on the phone preview, then tap **APPLY**.
+
+**Or build a set yourself:**
+
+1. Tap **WALLS** at the top of the home screen, then **+ NEW SET**.
+2. **PICK MEDIA** for **HOME** (a GIF or an image), switch **VIEW** to **LOCK** and pick another (or **COPY** the first one).
+3. Switch **VIEW** to **BOTH** to compare them side by side. Name the set and tap **SAVE**.
+4. Tap **PREVIEW** to see it on a phone screen. Swipe left and right to see how the next page looks.
+5. Back in the library, search by name and tap **APPLY**. Use **SET HOME** or **SET LOCK** under a preview to change just one screen.
+
+> Switching is instant once Gift Craft is your live wallpaper. The very first time, Android asks you to
+> confirm it once. After that, tapping any set on the strip just swaps it.
+
+**Scrolling wallpapers:** while editing HOME, turn on **SCROLL ACROSS HOME PAGES** (1.5x, 2x or 3x).
+Drag the **TRY THE SWIPE** slider, or tick **AUTO SWIPE DEMO**, to see how it will move. Use a wide picture
+(or **FILL** mode) for the best result. The lock screen never scrolls.
+
+> Android lets apps animate the home screen directly. For the lock screen, Gift Craft sets a still
+> frame by default. On **Android 14+** you can switch **LOCK SCREEN PLAYS** to **LIVE GIF**, and
+> the app will walk you through picking the lock screen in the system dialog.
+
 > Tip: smaller width + lower fps = smaller files. 360 px at 12 fps is a good start.
+
+---
+
+## ▶ If something goes wrong
+
+If Gift Craft ever closes unexpectedly, the next time you open it you'll see a **CRASH REPORT** box.
+Tap **SHARE REPORT** and send it. It only contains the error, your phone model and Android version.
+
+Tips for big files: keep wallpaper GIFs under about 15 MB and 720 px wide, and photos are shrunk automatically.
 
 ---
 
@@ -130,8 +169,11 @@ app/src/main/java/com/giftcraft/app/
   GifEncoder.java              the GIF writer
   CropOverlayView.java         crop box with ratio lock
   PixelGiftView.java           pixel gift animation
-  WallpaperEditorActivity.java wallpaper editor
-  GifWallpaperService.java     live wallpaper
+  PhonePreviewActivity.java     fake phone screen: icons, dock, swipe, lock screen
+  WallpaperLibraryActivity.java saved sets: search, preview, apply, delete
+  WallpaperEditorActivity.java  edit a set (home + lock)
+  WpStore.java / WpApply.java   saving sets and applying them
+  GifWallpaperService.java      live wallpaper
 ```
 
 ---
