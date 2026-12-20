@@ -84,6 +84,34 @@ No ads. No accounts. No internet needed. Everything happens on your phone.
 
 ---
 
+## ▶ New in 2.0
+
+**Make better GIFs**
+
+| | |
+|---|---|
+| 🎮 **Pixel filter** | Turn any clip into pixel art. Styles: **PIXEL**, **RETRO 16**, **GAME BOY**, **PICO-8** and **1-BIT**, at three chunkiness levels, with a live preview before you create. |
+| 🎞️ **Filmstrip trimming** | Drag IN / OUT handles over a strip of real frames, or slide the whole window. |
+| ✂️ **Edit tools** | Reverse, ping-pong, speed ramp (slow to fast or fast to slow), 0.5x / 2x speed, top and bottom captions, and emoji stickers. |
+| 📦 **Smaller, nicer files** | **BEST** colours (adaptive palette) and **SMALLER FILES** (only the part that moves is saved) can shrink a clip by 10x or more. Or export animated **WebP**. |
+| 📏 **Size limit** | Tell it "keep under 8 MB" and it resizes itself to fit. Presets for **Discord**, **Twitter** and **Sticker**. |
+
+**Smarter wallpapers**
+
+| | |
+|---|---|
+| 🎬 **Video wallpapers** | Use an MP4 as a live wallpaper (silent, loops, uses the phone's video decoder). |
+| 🔄 **Auto-rotate** *(optional, off by default)* | Change sets every unlock, hourly, every 6 hours, daily, or **day / night**. Shuffle all sets or just your favorites. |
+| 🔋 **Battery saver** | Stop animating at low battery, or only play for 6 seconds after unlock. Tap the wallpaper to replay. |
+| 🧭 **Tilt parallax** | The picture shifts as you tilt your phone. Choose LOW, MED or HIGH per screen. |
+| 🎮 **Pixel look for wallpapers** | Apply the chunky pixel style live to any wallpaper. |
+| ⭐ **Favorites** | Star the sets you love. |
+| 📤 **Share and back up** | Send a set to a friend as one `.giftset` file, back up everything, and import them again. |
+
+> Videos used as wallpapers play full-screen (fill or fit). Page scrolling, zoom and move work for GIFs and images.
+
+---
+
 ## ▶ Install
 
 1. Tap **Download latest APK** above (or open the [Releases](https://github.com/vaujx/GiftCraft/releases/latest) page).
@@ -158,7 +186,7 @@ When it finishes you'll find **`GiftCraft.apk`** next to `build.bat`.
 
 - Plain Android SDK, **zero third-party libraries**.
 - Frames are read with `MediaMetadataRetriever`, cropped and scaled, then written by a small
-  hand-written **GIF89a encoder** (216-colour palette, optional Floyd-Steinberg dithering, LZW).
+  hand-written **GIF89a encoder** (adaptive median-cut palettes, Floyd-Steinberg dithering, frame-difference optimizing, LZW) and a small **animated WebP** writer.
 - The pixel gift is drawn on a 20 x 20 grid with plain canvas rectangles.
 - The live wallpaper is a `WallpaperService` that plays the GIF with the same placement
   settings you see in the editor.
@@ -166,7 +194,12 @@ When it finishes you'll find **`GiftCraft.apk`** next to `build.bat`.
 ```
 app/src/main/java/com/giftcraft/app/
   MainActivity.java            home screen, conversion, save folder
-  GifEncoder.java              the GIF writer
+  FrameJob.java                the conversion engine (trim, edit, pixel filter, size limit)
+  GifEncoder.java / WebpWriter.java  the file writers
+  Pixelate.java / Palette.java       the pixel filter and colour palettes
+  FilmstripView.java           frame-strip trimming
+  Rotator.java                 auto-rotate (opt-in)
+  SetPack.java                 share / back up wallpaper sets
   CropOverlayView.java         crop box with ratio lock
   PixelGiftView.java           pixel gift animation
   PhonePreviewActivity.java     fake phone screen: icons, dock, swipe, lock screen
